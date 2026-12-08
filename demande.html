@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Une petite question…</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffd1dc, #ff8fab);
+      overflow: hidden;
+    }
+    h1 { font-size: 2rem; color: #7a0035; padding: 0 20px; }
+    .boutons { display: flex; gap: 20px; justify-content: center; }
+    button {
+      font-size: 1.3rem;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    #oui { background: #e63965; color: white; }
+    #non { background: #fff; color: #555; position: relative; }
+    #reponse { font-size: 2.5rem; color: #7a0035; }
+  </style>
+</head>
+<body>
+  <div id="question">
+    <h1>Est-ce que tu veux sortir avec moi ? 💌</h1>
+    <div class="boutons">
+      <button id="oui">Oui 💖</button>
+      <button id="non">Non</button>
+    </div>
+  </div>
+  <div id="reponse"></div>
+
+  <script>
+    const oui = document.getElementById("oui");
+    const non = document.getElementById("non");
+
+    // Le bouton "Non" s'enfuit à un endroit aléatoire
+    function fuir() {
+      non.style.position = "fixed";
+      non.style.left = Math.random() * (window.innerWidth - 120) + "px";
+      non.style.top = Math.random() * (window.innerHeight - 60) + "px";
+    }
+    non.addEventListener("mouseenter", fuir);
+    non.addEventListener("touchstart", e => { e.preventDefault(); fuir(); });
+    non.addEventListener("click", fuir);
+
+    // Le bouton "Oui" affiche la réponse
+    oui.addEventListener("click", () => {
+      document.getElementById("question").style.display = "none";
+      non.style.display = "none";
+      document.getElementById("reponse").innerHTML = "Yessss ! 🎉💖<br>Je suis trop content(e) !";
+    });
+  </script>
+</body>
+</html>
